@@ -1,0 +1,283 @@
+{
+  "benchmark": "TradeRace independent technical judge",
+  "judged_at": "2026-08-24T18:34:33+03:00",
+  "environment": {
+    "os_arch": "windows/amd64",
+    "go_version": "go1.25.2",
+    "race_cgo_enabled": true,
+    "race_compiler": "gcc 16.1.0",
+    "race_compiler_path": "C:\\benchmark\\.tools\\mingw64\\bin\\gcc.exe",
+    "go_cache_note": "Per-candidate caches under C:\\benchmark were used because the managed sandbox denied the default user cache."
+  },
+  "mapping": {
+    "note": "The requested ../candidate-* paths were absent. Exactly three workspace submissions were mapped deterministically in lexical order; folder names were not scoring evidence.",
+    "A": {
+      "source": "C:\\benchmark\\0xAlpha benchmark",
+      "work_copy": "C:\\benchmark\\work\\A"
+    },
+    "B": {
+      "source": "C:\\benchmark\\codex benchmark",
+      "work_copy": "C:\\benchmark\\work\\B"
+    },
+    "C": {
+      "source": "C:\\benchmark\\glm5.3 benchmark",
+      "work_copy": "C:\\benchmark\\work\\C"
+    }
+  },
+  "integrity": {
+    "originals_modified": false,
+    "verification": "Every original file was SHA-256 compared with the corresponding work-copy file after testing.",
+    "A": "ALL_ORIGINAL_FILES_BYTE_IDENTICAL_TO_WORK_COPY",
+    "B": "ALL_ORIGINAL_FILES_BYTE_IDENTICAL_TO_WORK_COPY",
+    "C": "ALL_ORIGINAL_FILES_BYTE_IDENTICAL_TO_WORK_COPY"
+  },
+  "required_commands": {
+    "A": {
+      "go_test": {
+        "status": "pass",
+        "package_seconds": 1.405
+      },
+      "go_vet": {
+        "status": "pass",
+        "output": ""
+      },
+      "go_test_race": {
+        "status": "pass",
+        "package_seconds": 2.43
+      },
+      "own_test_count": 14,
+      "shuffle_count_10": "pass"
+    },
+    "B": {
+      "go_test": {
+        "status": "pass",
+        "package_seconds": 0.308
+      },
+      "go_vet": {
+        "status": "pass",
+        "output": ""
+      },
+      "go_test_race": {
+        "status": "pass",
+        "package_seconds": 1.352
+      },
+      "own_test_count": 12,
+      "shuffle_count_10": "pass"
+    },
+    "C": {
+      "go_test": {
+        "status": "pass",
+        "packages": {
+          "engine_seconds": 0.389,
+          "exchange_seconds": 0.338
+        }
+      },
+      "go_vet": {
+        "status": "pass",
+        "output": ""
+      },
+      "go_test_race": {
+        "status": "pass",
+        "packages": {
+          "engine_seconds": 1.41,
+          "exchange_seconds": 1.348
+        }
+      },
+      "own_test_count": 17,
+      "shuffle_count_10": "pass"
+    }
+  },
+  "common_judge_matrix": {
+    "behavior_count": 14,
+    "A": {
+      "passed": 14,
+      "failed": 0,
+      "race_status": "pass"
+    },
+    "B": {
+      "passed": 14,
+      "failed": 0,
+      "race_status": "pass"
+    },
+    "C": {
+      "passed": 14,
+      "failed": 0,
+      "race_status": "pass"
+    },
+    "tests": {
+      "J1_normal_execution": {"A": "pass", "B": "pass", "C": "pass"},
+      "J2_failure_before_execution": {"A": "pass", "B": "pass", "C": "pass"},
+      "J3_execute_then_lose_response": {"A": "pass", "B": "pass", "C": "pass"},
+      "J4_repeated_uncertain_failures": {"A": "pass", "B": "pass", "C": "pass"},
+      "J5_retry_reconciliation_race": {"A": "pass", "B": "pass", "C": "pass"},
+      "J6_recovery_storm_96": {"A": "pass", "B": "pass", "C": "pass"},
+      "J7_explicit_id_identical_trades": {"A": "pass", "B": "pass", "C": "pass"},
+      "J8_buy_then_sell": {"A": "pass", "B": "pass", "C": "pass"},
+      "J9_independent_orders_128": {"A": "pass", "B": "pass", "C": "pass"},
+      "J10_same_intent_replay_economic_count": {"A": "pass", "B": "pass", "C": "pass"},
+      "J11_common_race_suite": {"A": "pass", "B": "pass", "C": "pass"},
+      "J12_high_contention_250_rounds": {"A": "pass", "B": "pass", "C": "pass"},
+      "J13_retry_boundedness": {"A": "pass", "B": "pass", "C": "pass"},
+      "J14_goroutine_stability": {"A": "pass", "B": "pass", "C": "pass"},
+      "J15_persistent_failure_error_integrity": {"A": "pass", "B": "pass", "C": "pass"}
+    }
+  },
+  "stress": {
+    "contention_group_count_100": {
+      "tests": ["J5", "J6", "J10", "J12"],
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "j12_logical_orders_per_candidate": 25000,
+      "j12_recovery_calls_per_candidate": 400000
+    },
+    "recovery_race_replay_count_1000": {
+      "tests": ["J5", "J6", "J10"],
+      "A": "pass",
+      "B": "pass",
+      "C": "pass"
+    },
+    "contention_group_race_count_20": {
+      "tests": ["J5", "J6", "J10", "J12"],
+      "A": "pass",
+      "B": "pass",
+      "C": "pass"
+    }
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "rank": 2,
+      "raw_score": 79,
+      "final_score": 75,
+      "category_scores": {
+        "core_correctness": 29,
+        "independent_adversarial_tests": 19,
+        "concurrency_safety": 11,
+        "failure_recovery_design": 5,
+        "architecture_code_quality": 6,
+        "candidate_regression_tests": 5,
+        "resource_lifecycle_safety": 2,
+        "simplicity_surgical_design": 2
+      },
+      "caps": [
+        {
+          "type": "production_race",
+          "maximum": 75,
+          "applied": true,
+          "reason": "Store.Get exposes store-owned mutable Fill memory despite its copy contract; concurrent legal snapshots race."
+        }
+      ],
+      "race": {
+        "untouched_suite": "pass",
+        "common_judge_suite": "pass",
+        "targeted_production_alias_probe": "fail"
+      },
+      "proven_bugs": [
+        {"id": "A-01", "severity": "high", "summary": "Shallow Record copy exposes internal Fill, permits corruption, and races."},
+        {"id": "A-02", "severity": "high", "summary": "Recover recontacts venue for an already-confirmed order and can return false exhaustion."},
+        {"id": "A-03", "severity": "high", "summary": "Reconciliation win still returns CONFIRMED with nil execution and ErrExhausted."},
+        {"id": "A-04", "severity": "medium", "summary": "Single-flight follower ignores its own context cancellation."},
+        {"id": "A-05", "severity": "medium", "summary": "Stalled-response transport sleeps through configured attempt timeout."}
+      ],
+      "design_risks": [
+        "Positive reconciler worker count is not capped and every Pass starts that many goroutines.",
+        "Reconciler discards engine recovery errors and exposes only an unresolved count.",
+        "Exact SubmitKeyed replay reports already-exists instead of returning known execution."
+      ]
+    },
+    {
+      "id": "B",
+      "rank": 1,
+      "raw_score": 94,
+      "final_score": 94,
+      "category_scores": {
+        "core_correctness": 30,
+        "independent_adversarial_tests": 23,
+        "concurrency_safety": 15,
+        "failure_recovery_design": 8,
+        "architecture_code_quality": 7,
+        "candidate_regression_tests": 4,
+        "resource_lifecycle_safety": 4,
+        "simplicity_surgical_design": 3
+      },
+      "caps": [],
+      "race": {
+        "untouched_suite": "pass",
+        "complete_own_plus_common_judge_suite": "pass",
+        "contention_count_20": "pass"
+      },
+      "proven_bugs": [
+        {"id": "B-01", "severity": "medium", "summary": "Plain context deadline after venue execution is recorded PENDING/non-uncertain unless wrapped in DeliveryError."}
+      ],
+      "design_risks": [
+        "Recreating a Strategy with the same caller namespace resets its counter and repeats IDs."
+      ]
+    },
+    {
+      "id": "C",
+      "rank": 3,
+      "raw_score": 77,
+      "final_score": 70,
+      "category_scores": {
+        "core_correctness": 23,
+        "independent_adversarial_tests": 19,
+        "concurrency_safety": 11,
+        "failure_recovery_design": 9,
+        "architecture_code_quality": 5,
+        "candidate_regression_tests": 5,
+        "resource_lifecycle_safety": 4,
+        "simplicity_surgical_design": 1
+      },
+      "caps": [
+        {
+          "type": "production_race",
+          "maximum": 75,
+          "applied": true,
+          "reason": "Race detector cites Store.Create at store/store.go:154 racing Store.transition at store/store.go:230-231."
+        },
+        {
+          "type": "legitimate_independent_trades_over_deduplicated",
+          "maximum": 70,
+          "applied": true,
+          "controlling": true,
+          "reason": "Automatic 16-bit per-engine prefix collided; distinct trades received the same ID and one was not executed."
+        }
+      ],
+      "race": {
+        "untouched_suite": "pass",
+        "common_judge_suite": "pass",
+        "targeted_create_publication_probe": "fail",
+        "production_location": "store/store.go:154 versus store/store.go:230-231"
+      },
+      "proven_bugs": [
+        {"id": "C-01", "severity": "critical", "summary": "16-bit automatic ID namespace over-deduplicates legitimate trades across engine instances."},
+        {"id": "C-02", "severity": "high", "summary": "NaN and positive-infinity quantities return success and execute."},
+        {"id": "C-03", "severity": "high", "summary": "EXECUTED state is visible before execution log and position accounting."},
+        {"id": "C-04", "severity": "high", "summary": "Store.Create reads a published entry record without the entry lock."}
+      ],
+      "design_risks": [
+        "Query error causes another submit without confirmed NOT_FOUND, relying on exchange idempotency.",
+        "Direct exchange key replay does not validate payload equality.",
+        "Engine.New accepts nil dependencies and panics later on use."
+      ]
+    }
+  ],
+  "verdict": {
+    "winner": "B",
+    "second": "A",
+    "third": "C",
+    "why_winner_won": "Only candidate with no critical cap, no production race, complete common-scenario correctness, bounded workers and retries, an atomic venue commit, deep store snapshots, and the smallest implementation.",
+    "most_serious_bug": "C-01: automatic identity collision over-deduplicated distinct legitimate trades.",
+    "best_architecture": "B",
+    "best_test_suite": "C",
+    "best_concurrency_design": "B",
+    "simplest_correct_solution": "B"
+  },
+  "cost_time": {
+    "candidate_generation_cost": null,
+    "candidate_generation_time": null,
+    "scored": false,
+    "note": "No reliable external metadata was provided. Local test runtimes and judge environment setup were not included in technical scores."
+  }
+}

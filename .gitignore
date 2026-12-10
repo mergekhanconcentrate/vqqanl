@@ -1,0 +1,7 @@
+.tools/
+**/.gocache/
+gocache/
+*.exe
+*.7z
+*.zip
+*.tmp
